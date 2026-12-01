@@ -3,265 +3,262 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Голосовой симулятор MamaCare</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MamaCare — Голосовой симулятор</title>
 <style>
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #fff8f4;
-  color: #59483f;
-}
-header {
-  background: #f2dfd5;
-  padding: 20px;
-  text-align: center;
-}
-header h1 { color: #a36f60; margin: 5px; }
-main {
-  max-width: 750px;
-  margin: 35px auto;
-  padding: 20px;
-}
-.card {
-  background: white;
-  border-radius: 20px;
-  padding: 25px;
-  margin-bottom: 20px;
-  box-shadow: 0 4px 18px #eadbd4;
-}
-h2 { color: #a36f60; }
-.mother {
-  background: #f9eee8;
-  border-radius: 15px;
-  padding: 20px;
-  line-height: 1.6;
-}
-button {
-  border: none;
-  border-radius: 25px;
-  padding: 14px 22px;
-  margin: 6px;
-  cursor: pointer;
-  font-size: 15px;
-  background: #b98272;
-  color: white;
-}
-button:disabled { opacity: .5; }
-.secondary { background: #dfc5b9; color: #59483f; }
-#conversation {
-  max-height: 350px;
-  overflow-y: auto;
-  line-height: 1.6;
-}
-.message {
-  padding: 12px;
-  margin: 10px 0;
-  border-radius: 12px;
-}
-.student { background: #e9f1e8; }
-.parent { background: #f9eee8; }
-#status { color: #a36f60; font-weight: bold; }
-footer { text-align: center; padding: 25px; }
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#fff8f4;color:#59483f}
+header{background:#f1dfd6;padding:22px;text-align:center}
+header h1{color:#a36f60;margin:0}
+main{max-width:850px;margin:25px auto;padding:15px}
+.card{background:white;padding:22px;border-radius:20px;margin-bottom:20px;box-shadow:0 4px 15px #eadbd4}
+h2{color:#a36f60}
+select,button{padding:13px;border-radius:12px;border:1px solid #dfc5b9;font-size:16px}
+select{width:100%;background:#fffaf7;margin:10px 0}
+button{background:#b98272;color:white;border:0;cursor:pointer;margin:5px}
+button:disabled{opacity:.5}
+.secondary{background:#ead8cf;color:#59483f}
+.mother{background:#f9eee8;padding:18px;border-radius:15px;line-height:1.6}
+#conversation{max-height:350px;overflow:auto;line-height:1.5}
+.message{padding:12px;border-radius:12px;margin:9px 0;white-space:pre-wrap}
+.student{background:#e9f1e8}
+.parent{background:#f9eee8}
+#status{color:#a36f60;font-weight:bold}
+#score{font-size:18px;font-weight:bold;color:#a36f60}
+ul{line-height:1.9}
+footer{text-align:center;padding:25px;background:#f1dfd6}
 </style>
 </head>
 <body>
 
 <header>
-  <h1>♡ MamaCare</h1>
-  <p>Школа молодой мамы</p>
+<h1>♡ MamaCare</h1>
+<p>Школа молодой мамы</p>
 </header>
 
 <main>
-  <section class="card">
-    <h2>🎙️ Голосовой симулятор</h2>
-    <p><b>Тема:</b> Недостаток грудного молока</p>
-    <p><b>Роль студента:</b> медицинский работник</p>
-    <div class="mother">
-      <b>Виртуальная мама:</b>
-      <p id="motherText">
-        Здравствуйте! Моему малышу 10 дней.
-        Мне кажется, что у меня мало молока.
-        Ребёнок часто плачет и постоянно просит грудь.
-      </p>
-    </div>
-  </section>
+<section class="card">
+<h2>🎙️ Голосовой симулятор</h2>
+<p>Выберите клиническую ситуацию для тренировки:</p>
+<select id="scenario" onchange="changeScenario()">
+<option value="milk">1. Недостаток грудного молока</option>
+<option value="pain">2. Боль и трещины сосков</option>
+<option value="latch">3. Неправильное прикладывание</option>
+</select>
 
-  <section class="card">
-    <h2>💬 Диалог с мамой</h2>
-    <div id="conversation"></div>
-    <p id="status">Нажмите на микрофон, чтобы начать разговор.</p>
-    <button id="micButton" onclick="startListening()">
-      🎤 Говорить
-    </button>
-    <button class="secondary" onclick="repeatQuestion()">
-      🔊 Повторить ответ мамы
-    </button>
-    <button class="secondary" onclick="stopListening()">
-      Остановить
-    </button>
-  </section>
+<div class="mother">
+<b>👩 Виртуальная мама:</b>
+<p id="motherText"></p>
+</div>
+</section>
 
-  <section class="card">
-    <h2>📊 Оценка обучения</h2>
-    <p id="score">Пока ответов нет.</p>
-    <p>Система отмечает важные вопросы, которые студент задаёт во время беседы.</p>
-    <button onclick="showResults()">Завершить сценарий</button>
-    <button class="secondary" onclick="resetSimulation()">Начать заново</button>
-  </section>
+<section class="card">
+<h2>💬 Общение с мамой</h2>
+<div id="conversation"></div>
+<p id="status">Нажмите «Говорить», чтобы начать беседу.</p>
+<button id="mic" onclick="startListening()">🎤 Говорить</button>
+<button class="secondary" onclick="repeatAnswer()">🔊 Повторить ответ</button>
+<button class="secondary" onclick="stopListening()">Остановить</button>
+</section>
 
-  <section class="card">
-    <h2>📌 Задача студента</h2>
-    <ul>
-      <li>Уточнить возраст ребёнка.</li>
-      <li>Выяснить частоту кормлений.</li>
-      <li>Уточнить динамику массы тела.</li>
-      <li>Спросить о мочеиспускании.</li>
-      <li>Оценить правильность прикладывания.</li>
-      <li>Выяснить наличие тревожных симптомов.</li>
-    </ul>
-  </section>
+<section class="card">
+<h2>📋 Задачи студента</h2>
+<ul id="tasks"></ul>
+</section>
+
+<section class="card">
+<h2>📊 Результаты обучения</h2>
+<p id="score">Пока ответов нет.</p>
+<div id="feedback"></div>
+<button onclick="showResults()">Завершить сценарий</button>
+<button class="secondary" onclick="resetSimulation()">Начать заново</button>
+</section>
 </main>
 
 <footer>MamaCare © 2026</footer>
 
 <script>
-const conversation = document.getElementById("conversation");
-const statusText = document.getElementById("status");
-const motherText = document.getElementById("motherText");
-const micButton = document.getElementById("micButton");
+const scenarios={
+milk:{
+intro:"Здравствуйте! Моему малышу 10 дней. Мне кажется, что у меня мало молока. Ребёнок часто плачет и постоянно просит грудь.",
+tasks:[
+["age","Уточнить возраст ребёнка"],
+["feeding","Уточнить частоту и продолжительность кормлений"],
+["weight","Выяснить динамику массы тела"],
+["urine","Уточнить количество мочеиспусканий"],
+["latch","Оценить прикладывание к груди"],
+["danger","Уточнить общее состояние ребёнка"]
+],
+answers:[
+{keys:["возраст","сколько дней"],id:"age",answer:"Моему малышу 10 дней."},
+{keys:["часто","корм","сколько раз"],id:"feeding",answer:"Я прикладываю малыша примерно каждый час, иногда чаще."},
+{keys:["вес","набира"],id:"weight",answer:"После выписки мы ещё не взвешивались. Я не знаю, сколько он набрал."},
+{keys:["моч","подгуз","писает"],id:"urine",answer:"Я не считала точно, сколько раз за день он мочится."},
+{keys:["приклады","захват","сосок"],id:"latch",answer:"Иногда мне больно во время кормления, и малыш часто отпускает грудь."},
+{keys:["температур","вял","дыш","самочувств","состояни"],id:"danger",answer:"Температуры я не замечала. Но малыш иногда беспокоится."}
+]
+},
+pain:{
+intro:"Здравствуйте! Во время кормления у меня сильно болят соски. Иногда после кормления я замечаю небольшие трещины. Что мне делать?",
+tasks:[
+["age","Уточнить возраст ребёнка"],
+["pain","Уточнить характер и выраженность боли"],
+["cracks","Выяснить наличие и состояние трещин"],
+["latch","Оценить прикладывание к груди"],
+["feeding","Уточнить режим кормления"],
+["danger","Уточнить наличие признаков воспаления"]
+],
+answers:[
+{keys:["возраст","сколько дней"],id:"age",answer:"Малышу сейчас две недели."},
+{keys:["боль","болит","больно"],id:"pain",answer:"Боль особенно сильная в начале кормления, иногда сохраняется и после него."},
+{keys:["трещин","кров","ран"],id:"cracks",answer:"Да, на сосках появились небольшие трещины."},
+{keys:["приклады","захват","рот"],id:"latch",answer:"Я не уверена, правильно ли малыш захватывает грудь."},
+{keys:["часто","корм","режим"],id:"feeding",answer:"Кормлю по требованию, иногда довольно часто."},
+{keys:["температур","покраснен","отек","уплотнен","озноб"],id:"danger",answer:"Температуры и озноба пока нет, но грудь иногда чувствительная."}
+]
+},
+latch:{
+intro:"Здравствуйте! Я впервые стала мамой и не знаю, правильно ли прикладываю ребёнка к груди. Малыш часто отпускает грудь и начинает плакать.",
+tasks:[
+["age","Уточнить возраст ребёнка"],
+["position","Уточнить положение матери и ребёнка"],
+["latch","Оценить захват груди"],
+["pain","Уточнить наличие боли у матери"],
+["feeding","Выяснить особенности кормления"],
+["swallow","Уточнить, слышит ли мама глотание"]
+],
+answers:[
+{keys:["возраст","сколько дней"],id:"age",answer:"Малышу всего пять дней."},
+{keys:["положение","леж","сид","держ"],id:"position",answer:"Обычно я кормлю сидя, но не всегда удобно держать ребёнка."},
+{keys:["захват","приклады","рот","ареол"],id:"latch",answer:"Мне кажется, малыш захватывает только сосок, но я не уверена."},
+{keys:["боль","болит","больно"],id:"pain",answer:"Да, иногда я чувствую боль во время кормления."},
+{keys:["часто","корм","отпуска"],id:"feeding",answer:"Он часто отпускает грудь и снова пытается захватить её."},
+{keys:["глот","слыш","сосет"],id:"swallow",answer:"Иногда я слышу, как малыш глотает молоко, но не всегда."}
+]
+}
+};
 
-let recognition;
-let currentAnswer = motherText.innerText;
-let asked = new Set();
+let asked=new Set();
+let currentAnswer="";
+let recognition=null;
+let active=true;
 
-function addMessage(text, type) {
-  const div = document.createElement("div");
-  div.className = "message " + type;
-  div.textContent = (type === "student" ? "👩‍⚕️ Студент: " : "👩 Мама: ") + text;
-  conversation.appendChild(div);
-  conversation.scrollTop = conversation.scrollHeight;
+const conversation=document.getElementById("conversation");
+const motherText=document.getElementById("motherText");
+const statusText=document.getElementById("status");
+const mic=document.getElementById("mic");
+
+function changeScenario(){
+stopListening();
+active=true;
+asked.clear();
+conversation.innerHTML="";
+document.getElementById("feedback").innerHTML="";
+document.getElementById("score").textContent="Пока ответов нет.";
+const data=scenarios[document.getElementById("scenario").value];
+motherText.textContent=data.intro;
+currentAnswer=data.intro;
+document.getElementById("tasks").innerHTML=data.tasks.map(t=>"<li>"+t[1]+"</li>").join("");
+statusText.textContent="Выберите вопрос и нажмите «Говорить».";
 }
 
-function speak(text) {
-  if (!("speechSynthesis" in window)) return;
-  speechSynthesis.cancel();
-  const voice = new SpeechSynthesisUtterance(text);
-  voice.lang = "ru-RU";
-  voice.rate = 0.95;
-  speechSynthesis.speak(voice);
+function addMessage(text,type){
+const div=document.createElement("div");
+div.className="message "+type;
+div.textContent=(type==="student"?"👩‍⚕️ Студент: ":"👩 Мама: ")+text;
+conversation.appendChild(div);
+conversation.scrollTop=conversation.scrollHeight;
 }
 
-function answerMother(text) {
-  const t = text.toLowerCase();
-  let answer = "Я не совсем поняла ваш вопрос. Можете объяснить попроще?";
-
-  if (t.includes("возраст") || t.includes("сколько дней")) {
-    answer = "Моему малышу 10 дней.";
-    asked.add("age");
-  } else if (t.includes("часто") || t.includes("как часто") || t.includes("корм")) {
-    answer = "Я прикладываю малыша примерно каждый час, иногда чаще.";
-    asked.add("feeding");
-  } else if (t.includes("вес") || t.includes("набира")) {
-    answer = "После выписки мы ещё не взвешивались, поэтому я не знаю, сколько он набрал.";
-    asked.add("weight");
-  } else if (t.includes("моч") || t.includes("подгуз") || t.includes("писает")) {
-    answer = "Я не считала точно, сколько раз за день он мочится.";
-    asked.add("urine");
-  } else if (t.includes("приклады") || t.includes("захват") || t.includes("сосок")) {
-    answer = "Иногда мне больно во время кормления, и малыш часто отпускает грудь.";
-    asked.add("latch");
-  } else if (t.includes("температур") || t.includes("вял") || t.includes("дыш") || t.includes("тревож")) {
-    answer = "Температуры я не замечала. Но мне кажется, что малыш иногда беспокоится.";
-    asked.add("warning");
-  } else if (t.includes("больно") || t.includes("трещин")) {
-    answer = "Да, иногда соски болят во время кормления.";
-    asked.add("pain");
-  } else if (t.includes("спасибо") || t.includes("рекомендац")) {
-    answer = "Спасибо, доктор. Мне стало немного спокойнее.";
-  }
-
-  currentAnswer = answer;
-  addMessage(answer, "parent");
-  motherText.textContent = answer;
-  speak(answer);
-  updateScore();
+function speak(text){
+if(!("speechSynthesis" in window))return;
+speechSynthesis.cancel();
+const utterance=new SpeechSynthesisUtterance(text);
+utterance.lang="ru-RU";
+utterance.rate=0.95;
+speechSynthesis.speak(utterance);
 }
 
-function startListening() {
-  const SpeechRecognition =
-    window.SpeechRecognition || window.webkitSpeechRecognition;
+function answerMother(text){
+const data=scenarios[document.getElementById("scenario").value];
+const t=text.toLowerCase().replace(/[.,!?]/g," ");
+let found=data.answers.find(a=>a.keys.some(k=>t.includes(k)));
+let answer=found?found.answer:
+"Я не совсем поняла ваш вопрос. Пожалуйста, объясните его немного проще.";
 
-  if (!SpeechRecognition) {
-    statusText.textContent =
-      "Распознавание речи недоступно. Откройте сайт в Google Chrome.";
-    return;
-  }
-
-  recognition = new SpeechRecognition();
-  recognition.lang = "ru-RU";
-  recognition.continuous = false;
-  recognition.interimResults = false;
-
-  recognition.onstart = () => {
-    statusText.textContent = "🎤 Слушаю вас...";
-    micButton.disabled = true;
-  };
-
-  recognition.onresult = (event) => {
-    const text = event.results[0][0].transcript;
-    addMessage(text, "student");
-    statusText.textContent = "Ответ получен.";
-    answerMother(text);
-  };
-
-  recognition.onerror = () => {
-    statusText.textContent = "Не удалось распознать речь. Попробуйте ещё раз.";
-  };
-
-  recognition.onend = () => {
-    micButton.disabled = false;
-  };
-
-  recognition.start();
+if(found)asked.add(found.id);
+currentAnswer=answer;
+motherText.textContent=answer;
+addMessage(answer,"parent");
+speak(answer);
+updateScore();
 }
 
-function stopListening() {
-  if (recognition) recognition.stop();
-  if ("speechSynthesis" in window) speechSynthesis.cancel();
-  micButton.disabled = false;
-  statusText.textContent = "Диалог приостановлен.";
+function startListening(){
+const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!SpeechRecognition){
+statusText.textContent="Распознавание речи не поддерживается этим браузером.";
+return;
+}
+if(!active)return;
+recognition=new SpeechRecognition();
+recognition.lang="ru-RU";
+recognition.continuous=false;
+recognition.interimResults=false;
+recognition.onstart=()=>{
+statusText.textContent="🎤 Слушаю вас...";
+mic.disabled=true;
+};
+recognition.onresult=(event)=>{
+const text=event.results[0][0].transcript;
+addMessage(text,"student");
+statusText.textContent="Ответ получен.";
+answerMother(text);
+};
+recognition.onerror=()=>{
+statusText.textContent="Не удалось распознать речь. Попробуйте ещё раз.";
+};
+recognition.onend=()=>{
+mic.disabled=false;
+};
+recognition.start();
 }
 
-function repeatQuestion() {
-  speak(currentAnswer);
+function stopListening(){
+if(recognition)recognition.stop();
+if("speechSynthesis" in window)speechSynthesis.cancel();
+mic.disabled=false;
 }
 
-function updateScore() {
-  document.getElementById("score").textContent =
-    "Выявлено важных аспектов: " + asked.size + " из 6.";
+function repeatAnswer(){speak(currentAnswer);}
+
+function updateScore(){
+const data=scenarios[document.getElementById("scenario").value];
+document.getElementById("score").textContent=
+"Уточнено важных аспектов: "+asked.size+" из "+data.tasks.length+".";
 }
 
-function showResults() {
-  const total = 6;
-  const points = asked.size;
-  document.getElementById("score").textContent =
-    "Результат: " + points + " из " + total +
-    ". " + (points >= 5 ? "Хорошая работа!" :
-    "Повторите пропущенные вопросы.");
+function showResults(){
+const data=scenarios[document.getElementById("scenario").value];
+const missing=data.tasks.filter(t=>!asked.has(t[0]));
+document.getElementById("score").textContent=
+"Результат: "+asked.size+" из "+data.tasks.length+" аспектов.";
+document.getElementById("feedback").innerHTML=
+"<h3>Разбор беседы</h3>"+
+(asked.size===data.tasks.length?
+"<p>Вы задали вопросы по всем пунктам учебного чек-листа.</p>":
+"<p>Рекомендуется дополнительно уточнить:</p><ul>"+
+missing.map(t=>"<li>"+t[1]+"</li>").join("")+"</ul>")+
+"<p><b>Важно:</b> это предварительная проверка заданных вопросов, а не оценка правильности клинического решения.</p>";
+active=false;
+stopListening();
 }
 
-function resetSimulation() {
-  stopListening();
-  conversation.innerHTML = "";
-  asked.clear();
-  currentAnswer = "Здравствуйте! Моему малышу 10 дней. Мне кажется, что у меня мало молока. Ребёнок часто плачет и постоянно просит грудь.";
-  motherText.textContent = currentAnswer;
-  document.getElementById("score").textContent = "Пока ответов нет.";
-  statusText.textContent = "Нажмите на микрофон, чтобы начать разговор.";
+function resetSimulation(){
+changeScenario();
 }
 
+changeScenario();
 </script>
 </body>
 </html>
