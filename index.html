@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Школа молодой мамы | MamaCare</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #fffaf6;
+  color: #55443e;
+}
+header {
+  background: #f3e3da;
+  padding: 22px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.logo { font-size: 25px; font-weight: bold; color: #9b6658; }
+nav a {
+  margin: 8px;
+  color: #654d44;
+  text-decoration: none;
+}
+.hero {
+  text-align: center;
+  padding: 75px 20px;
+  background: #f9eee8;
+}
+.hero h1 { font-size: 38px; color: #a46f60; }
+.hero p { font-size: 18px; line-height: 1.7; }
+button {
+  background: #b98272;
+  color: white;
+  border: none;
+  padding: 14px 25px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 16px;
+}
+.container { padding: 45px 8%; }
+h2 { text-align: center; color: #a46f60; }
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 20px;
+}
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 18px;
+  box-shadow: 0 3px 15px #eadbd4;
+  text-align: center;
+}
+.card h3 { color: #a46f60; }
+.card p { line-height: 1.6; }
+footer {
+  background: #f3e3da;
+  text-align: center;
+  padding: 25px;
+  margin-top: 40px;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">MamaCare ♡</div>
+  <nav>
+    <a href="#home">Главная</a>
+    <a href="#sections">Обучение</a>
+    <a href="#about">О проекте</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <h1>Школа молодой мамы</h1>
+  <p>Учимся правильно кормить, понимать и заботиться о малыше.</p>
+  <p>Интерактивная образовательная платформа по грудному вскармливанию</p>
+  <button onclick="document.getElementById('sections').scrollIntoView({behavior:'smooth'})">
+    Начать обучение
+  </button>
+</section>
+
+<section class="container" id="sections">
+  <h2>Наши разделы</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>🎙️ Голосовой симулятор</h3>
+      <p>Практика общения с виртуальной мамой.</p>
+    </div>
+    <div class="card">
+      <h3>📚 База знаний</h3>
+      <p>Полезная теория о грудном вскармливании.</p>
+    </div>
+    <div class="card">
+      <h3>📝 Тесты</h3>
+      <p>Проверка знаний и закрепление материала.</p>
+    </div>
+    <div class="card">
+      <h3>🩺 Клинические ситуации</h3>
+      <p>Решение практических учебных задач.</p>
+    </div>
+    <div class="card">
+      <h3>📊 Мой прогресс</h3>
+      <p>Отслеживание результатов обучения.</p>
+    </div>
+  </div>
+</section>
+
+<section class="container" id="about">
+  <h2>О нашей школе</h2>
+  <p style="text-align:center;line-height:1.8">
+    MamaCare — образовательный проект для студентов медицинского колледжа,
+    направленный на формирование навыков консультирования матерей
+    по вопросам грудного вскармливания.
+  </p>
+</section>
+
+<footer>
+  MamaCare © 2026 | Школа молодой мамы
+</footer>
+
+</body>
+</html>
