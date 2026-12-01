@@ -65,6 +65,20 @@ footer {
   padding: 25px;
   margin-top: 40px;
 }
+.card-link {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+.card-link:hover {
+  transform: translateY(-4px);
+}
+
+.card-link .card {
+  height: 100%;
+  cursor: pointer;
+}
 </style>
 </head>
 <body>
@@ -89,28 +103,49 @@ footer {
 
 <section class="container" id="sections">
   <h2>Наши разделы</h2>
-  <div class="cards">
+<div class="cards">
+
+  <a href="simulator.html" class="card-link">
     <div class="card">
       <h3>🎙️ Голосовой симулятор</h3>
       <p>Практика общения с виртуальной мамой.</p>
+      <b>Открыть →</b>
     </div>
+  </a>
+
+  <a href="knowledge.html" class="card-link">
     <div class="card">
       <h3>📚 База знаний</h3>
       <p>Полезная теория о грудном вскармливании.</p>
+      <b>Изучить материалы →</b>
     </div>
+  </a>
+
+  <a href="tests.html" class="card-link">
     <div class="card">
       <h3>📝 Тесты</h3>
       <p>Проверка знаний и закрепление материала.</p>
+      <b>Пройти тесты →</b>
     </div>
+  </a>
+
+  <a href="cases.html" class="card-link">
     <div class="card">
       <h3>🩺 Клинические ситуации</h3>
       <p>Решение практических учебных задач.</p>
+      <b>Начать обучение →</b>
     </div>
+  </a>
+
+  <a href="progress.html" class="card-link">
     <div class="card">
       <h3>📊 Мой прогресс</h3>
       <p>Отслеживание результатов обучения.</p>
+      <b>Посмотреть →</b>
     </div>
-  </div>
+  </a>
+
+</div>
 </section>
 
 <section class="container" id="about">
