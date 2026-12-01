@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Мой прогресс | MamaCare</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#fffaf6;color:#55443e;line-height:1.6}
+header{background:#f3e3da;padding:18px 8%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.logo{font-size:22px;font-weight:bold;color:#9b6658}nav a{margin:0 8px;color:#76544d;text-decoration:none}
+main{max-width:900px;margin:35px auto;padding:0 18px}h1,h2{color:#a46660}.panel{background:white;border-radius:18px;padding:22px;margin:18px 0;box-shadow:0 3px 15px #eadbd4}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}.stat{background:#fff4ef;border-radius:14px;padding:16px;text-align:center}.number{font-size:30px;font-weight:bold;color:#a46660}
+button{background:#b98272;color:white;border:0;border-radius:12px;padding:11px 18px;cursor:pointer}.muted{color:#8b7770;font-size:14px}
+footer{text-align:center;padding:25px;background:#f3e3da;margin-top:40px}a{color:#8b6259}
+</style></head><body>
+<header><div class="logo">MamaCare</div><nav><a href="index.html">Главная</a><a href="knowledge.html">База знаний</a><a href="tests.html">Тесты</a><a href="cases.html">Клинические ситуации</a></nav></header>
+<main><h1>Мой прогресс</h1><p>Здесь отображаются результаты тестирования и выполненные клинические ситуации на этом устройстве и в этом браузере.</p>
+<section class="panel"><div class="stats">
+<div class="stat"><div class="number" id="testsCount">0</div>Попыток теста</div>
+<div class="stat"><div class="number" id="bestScore">—</div>Лучший результат</div>
+<div class="stat"><div class="number" id="casesCount">0/5</div>Ситуаций выполнено</div>
+<div class="stat"><div class="number" id="average">—</div>Средний балл</div>
+</div></section>
+<section class="panel"><h2>История тестов</h2><div id="history">Пока нет результатов. <a href="tests.html">Пройти тест</a>.</div></section>
+<section class="panel"><h2>Клинические ситуации</h2><div id="caseStatus">Пока нет выполненных ситуаций. <a href="cases.html">Перейти к заданиям</a>.</div></section>
+<section class="panel"><h2>Важно</h2><p class="muted">Данные сохраняются только в локальном хранилище браузера. Они не синхронизируются между разными устройствами и могут исчезнуть при очистке данных браузера.</p><button id="reset">Сбросить мой прогресс</button></section>
+</main><footer><a href="index.html">← На главную</a><p>Школа молодой мамы | MamaCare</p></footer>
+<script>
+function render(){
+ const p=JSON.parse(localStorage.getItem('mamacareProgress')||'{}');
+ const tests=p.tests||[], cases=p.cases||{};
+ const completed=Object.values(cases).filter(x=>x.completed).length;
+ document.getElementById('testsCount').textContent=tests.length;
+ document.getElementById('bestScore').textContent=tests.length?Math.max(...tests.map(x=>x.percent))+'%':'—';
+ document.getElementById('casesCount').textContent=completed+'/5';
+ document.getElementById('average').textContent=tests.length?Math.round(tests.reduce((s,x)=>s+x.percent,0)/tests.length)+'%':'—';
+ document.getElementById('history').innerHTML=tests.length?tests.slice().reverse().map((x,i)=>`<p>Попытка ${tests.length-i}: <b>${x.score}/${x.total} (${x.percent}%)</b> — ${new Date(x.date).toLocaleString('ru-RU')}</p>`).join(''):'Пока нет результатов. <a href="tests.html">Пройти тест</a>.';
+ document.getElementById('caseStatus').innerHTML=completed?Array.from({length:5},(_,i)=>`<p>Ситуация ${i+1}: ${cases[i]&&cases[i].completed?(cases[i].correct?'Ответ верный':'Выполнена, ответ требует повторения'):'Ещё не выполнена'}</p>`).join(''):'Пока нет выполненных ситуаций. <a href="cases.html">Перейти к заданиям</a>.';
+}
+document.getElementById('reset').addEventListener('click',()=>{if(confirm('Удалить все сохранённые результаты на этом устройстве?')){localStorage.removeItem('mamacareProgress');render();}});
+render();
+</script></body></html>
